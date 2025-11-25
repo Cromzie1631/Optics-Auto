@@ -1,0 +1,543 @@
+:root {
+  color-scheme: dark;
+  font-family: "Unbounded", system-ui, -apple-system, BlinkMacSystemFont,
+    "Segoe UI", sans-serif;
+  --bg: #050505;
+  --bg-muted: #0f0f0f;
+  --fg: #f7f7f7;
+  --accent: #ffe600;
+  --accent-strong: #ff7b00;
+  --outline: rgba(255, 255, 255, 0.15);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: radial-gradient(circle at top, #1c1c1c 0%, #050505 45%);
+  color: var(--fg);
+  /* Агрессивная оптимизация скролла */
+  -webkit-overflow-scrolling: touch;
+  scroll-behavior: auto; /* Отключаем smooth для производительности */
+  overscroll-behavior: none;
+  /* Оптимизация рендеринга */
+  transform: translateZ(0);
+}
+
+img {
+  width: 100%;
+  display: block;
+  border-radius: 16px;
+  object-fit: cover;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Block 1: Hero Section - Spline 3D сцена + навигация сверху */
+.hero-section {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  /* Агрессивная оптимизация производительности */
+  transform: translateZ(0);
+  will-change: transform;
+  contain: layout style paint;
+  isolation: isolate;
+}
+
+/* Spline 3D сцена на весь экран */
+.spline-viewer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  background: #050505;
+  display: block;
+  /* Агрессивная оптимизация рендеринга */
+  transform: translateZ(0);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  contain: strict;
+  will-change: transform;
+  /* Отключаем события мыши когда не видно для производительности */
+  pointer-events: auto;
+}
+
+.spline-viewer canvas {
+  width: 100% !important;
+  height: 100% !important;
+  display: block;
+  /* Оптимизация canvas */
+  image-rendering: -webkit-optimize-contrast;
+  image-rendering: crisp-edges;
+}
+
+/* Анимированная иконка "листайте вниз" */
+.scroll-down-indicator {
+  position: absolute;
+  bottom: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  color: rgba(255, 255, 255, 0.8);
+  background: rgba(5, 5, 5, 0.4);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 50%;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  animation: scrollDownBounce 2s ease-in-out infinite;
+}
+
+.scroll-down-indicator:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+  background: rgba(5, 5, 5, 0.6);
+  transform: translateX(-50%) scale(1.1);
+}
+
+.scroll-down-indicator svg {
+  width: 24px;
+  height: 24px;
+  display: block;
+}
+
+/* Анимация покачивания вниз */
+@keyframes scrollDownBounce {
+  0%, 100% {
+    transform: translateX(-50%) translateY(0);
+    opacity: 0.8;
+  }
+  50% {
+    transform: translateX(-50%) translateY(10px);
+    opacity: 1;
+  }
+}
+
+/* Block 2: Hero Content Section - текст, кнопки, статистика */
+.hero-content-section {
+  position: relative;
+  width: 100%;
+  padding: clamp(60px, 10vw, 120px) clamp(16px, 6vw, 100px);
+  background: var(--bg);
+  z-index: 2;
+  /* Оптимизация производительности скролла */
+  transform: translateZ(0);
+  will-change: scroll-position;
+}
+
+.hero__nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 12px clamp(16px, 6vw, 100px);
+  background: rgba(5, 5, 5, 0.95);
+  /* Уменьшаем blur для производительности */
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+  border-bottom: 1px solid var(--outline);
+  /* Оптимизация производительности */
+  transform: translateZ(0);
+  will-change: transform;
+  contain: layout style paint;
+}
+
+.logo {
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.nav__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  gap: 24px;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+}
+
+.eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  font-size: 0.75rem;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+h1 {
+  font-size: clamp(2.5rem, 6vw, 4.5rem);
+  margin: 0;
+  line-height: 1.1;
+}
+
+.lead {
+  font-size: 1.1rem;
+  color: rgba(255, 255, 255, 0.75);
+  max-width: 560px;
+}
+
+.hero__cta {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.btn {
+  border-radius: 999px;
+  padding: 14px 28px;
+  border: 1px solid transparent;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+  font-weight: 600;
+  transition: 0.25s ease;
+}
+
+.btn--primary {
+  background: var(--accent);
+  color: #050505;
+  border-color: var(--accent);
+}
+
+.btn--primary:hover {
+  background: var(--accent-strong);
+  border-color: var(--accent-strong);
+}
+
+.btn--outline {
+  border-color: var(--outline);
+  color: var(--fg);
+}
+
+.btn--outline:hover {
+  border-color: var(--fg);
+}
+
+.btn--ghost {
+  border-color: transparent;
+  color: var(--fg);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.hero__stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 12px;
+}
+
+.hero__stats div {
+  border: 1px solid var(--outline);
+  border-radius: 20px;
+  padding: 20px;
+  text-align: center;
+}
+
+.hero__stats span {
+  display: block;
+  font-size: 2rem;
+  font-weight: 700;
+}
+
+section {
+  padding: clamp(60px, 10vw, 120px) clamp(16px, 6vw, 100px);
+}
+
+.section-heading {
+  margin-bottom: 32px;
+}
+
+
+/* Контейнер для анимированной PNG-картинки автомобиля */
+.car-container {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: clamp(320px, 55vh, 520px);
+  overflow: hidden;
+}
+
+.car {
+  width: 100%;
+  max-width: 900px;
+  height: auto;
+  display: block;
+  object-fit: contain;
+  transform-origin: center center;
+  will-change: transform;
+  /* Плавная анимация качания вверх-вниз и наклона */
+  animation: carFloat 4s ease-in-out infinite;
+  transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+/* Анимация качания: вверх-вниз (2-3% от высоты) и лёгкий наклон */
+@keyframes carFloat {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  25% {
+    transform: translateY(-8px) rotate(0.5deg);
+  }
+  50% {
+    transform: translateY(0) rotate(0deg);
+  }
+  75% {
+    transform: translateY(8px) rotate(-0.5deg);
+  }
+}
+
+/* На мобильных устройствах - замедленная автоанимация */
+@media (max-width: 768px) {
+  .car {
+    animation: carFloat 6s ease-in-out infinite;
+  }
+}
+
+.hero-bmw__glow {
+  position: absolute;
+  inset: auto 10% 3% 10%;
+  height: 60px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 230, 0, 0.35), transparent 70%);
+  filter: blur(20px);
+  opacity: 0.6;
+  transition: opacity 0.4s ease;
+}
+
+.hero-bmw__image:hover .hero-bmw__glow {
+  opacity: 0.85;
+}
+
+.hero-bmw__content {
+  max-width: 640px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.hero-bmw__content h1 {
+  margin: 0;
+}
+
+.hero-bmw__content .hero__stats {
+  grid-template-columns: repeat(2, minmax(120px, 1fr));
+}
+
+.services .service-grid,
+.detail-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+.card {
+  padding: 24px;
+  border-radius: 24px;
+  background: var(--bg-muted);
+  border: 1px solid var(--outline);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.card--dark {
+  background: linear-gradient(135deg, #0d0d0d, #1a1a1a);
+}
+
+.card h3 {
+  margin: 0;
+}
+
+.card p {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.75);
+  line-height: 1.5;
+}
+
+.card .price {
+  margin-top: auto;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.promo {
+  margin: 0 clamp(16px, 6vw, 100px);
+  padding: clamp(24px, 4vw, 48px);
+  border-radius: 32px;
+  border: 1px solid var(--outline);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  background: radial-gradient(circle at right, rgba(255, 118, 0, 0.2), #0f0f0f);
+}
+
+.promo h2 {
+  margin: 0 0 12px;
+}
+
+.cases__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 20px;
+}
+
+.cases__grid figure {
+  margin: 0;
+}
+
+.cases__grid figcaption {
+  margin-top: 8px;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  color: rgba(255, 255, 255, 0.65);
+}
+
+.booking {
+  display: grid;
+  gap: 32px;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  align-items: start;
+  border-top: 1px solid var(--outline);
+  border-bottom: 1px solid var(--outline);
+}
+
+.booking__text ul {
+  padding-left: 18px;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.booking__form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 24px;
+  border: 1px solid var(--outline);
+  border-radius: 24px;
+  background: var(--bg-muted);
+}
+
+label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+input,
+textarea {
+  border-radius: 16px;
+  border: 1px solid var(--outline);
+  background: transparent;
+  padding: 14px 16px;
+  color: var(--fg);
+  font-family: inherit;
+  resize: none;
+}
+
+input:focus,
+textarea:focus {
+  outline: 1px solid var(--accent);
+}
+
+.policy {
+  font-size: 0.75rem;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.footer {
+  padding: 40px clamp(16px, 6vw, 100px);
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+  align-items: center;
+  border-top: 1px solid var(--outline);
+}
+
+.socials {
+  display: flex;
+  gap: 16px;
+}
+
+.to-top {
+  justify-self: end;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 0.75rem;
+}
+
+@media (max-width: 720px) {
+  /* Hero Section - адаптив */
+  .hero-section {
+    height: 100vh;
+    min-height: 100vh;
+  }
+
+  /* Hero Content Section - адаптив */
+  .hero-content-section {
+    padding: clamp(40px, 8vw, 80px) clamp(16px, 4vw, 32px);
+  }
+
+  .hero__nav {
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .nav__list {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+  }
+
+  .hero-content {
+    max-width: 100%;
+  }
+
+  .promo {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .hero__stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .hero__stats div {
+    padding: 16px;
+  }
+
+  .to-top {
+    justify-self: start;
+  }
+}
+

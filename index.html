@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Optics Auto — автосвет и детейлинг</title>
+    <meta
+      name="description"
+      content="Премиальный салон автосвета и детейлинга Optics Auto. Ретрофит фар, Bi-LED линзы, полировка, химчистка, подсветка интерьера."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles/main.css" />
+  </head>
+  <body>
+    <!-- Block 1: Hero Section - Spline 3D сцена + навигация сверху -->
+    <section class="hero-section" id="top">
+      <!-- Навигация закреплена сверху -->
+      <nav class="hero__nav">
+        <div class="logo">Optics Auto</div>
+        <ul class="nav__list">
+          <li><a href="#services">Услуги</a></li>
+          <li><a href="#cases">Галерея</a></li>
+          <li><a href="#detailing">Детейлинг</a></li>
+          <li><a href="#contacts">Контакты</a></li>
+        </ul>
+        <a class="btn btn--outline" href="#booking">Записаться</a>
+      </nav>
+      <!-- Spline 3D сцена на весь экран -->
+      <spline-viewer 
+        url="https://prod.spline.design/cdK8WhCgp80RYq6v/scene.splinecode"
+        class="spline-viewer"
+      ></spline-viewer>
+      <!-- Анимированная иконка "листайте вниз" -->
+      <a href="#hero-content" class="scroll-down-indicator" aria-label="Листайте вниз">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M7 13l5 5 5-5M7 6l5 5 5-5"/>
+        </svg>
+      </a>
+    </section>
+
+    <!-- Block 2: Hero Content Section - текст, кнопки, статистика -->
+    <section class="hero-content-section" id="hero-content">
+      <div class="hero-content">
+        <p class="eyebrow">Optics Auto</p>
+        <h1>Движение, которое видно сразу.</h1>
+        <p class="lead">
+          Премиальный автосвет и детейлинг: создаём витрину бренда с первого взгляда,
+          используя фирменные линзы, ретрофит и авторские нюансы освещения.
+        </p>
+        <div class="hero__cta">
+          <a class="btn btn--primary" href="#booking">Записаться</a>
+          <a class="btn btn--ghost" href="#cases">Подробнее</a>
+        </div>
+        <div class="hero__stats">
+          <div>
+            <span>4900+</span>
+            <p>Довольных клиентов</p>
+          </div>
+          <div>
+            <span>3000+</span>
+            <p>Фар сделали</p>
+          </div>
+          <div>
+            <span>∞+</span>
+            <p>Любим автомобили</p>
+          </div>
+          <div>
+            <span>6+</span>
+            <p>Лет на рынке</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <main>
+      <section class="services" id="services">
+        <div class="section-heading">
+          <p class="eyebrow"># детейлинг и свет фар</p>
+          <h2>Почему мы?</h2>
+        </div>
+        <div class="service-grid">
+          <article class="card">
+            <h3>Ретрофит фар</h3>
+            <p>
+              Тюнинг, ремонт и корректировка автомобильных фар. Создаём
+              идеальный свет под вашу задачу.
+            </p>
+            <span class="price">от 16 000 ₽</span>
+          </article>
+          <article class="card">
+            <h3>Bi-LED линзы</h3>
+            <p>
+              Установка Bi-LED линз с приростом освещенности до 60% и ресурсом
+              службы 80 000 часов.
+            </p>
+            <span class="price">Гарантия 3 года</span>
+          </article>
+          <article class="card">
+            <h3>Замена стекол</h3>
+            <p>
+              Оригинальные стекла, идеальная герметичность и точное
+              восстановление формы.
+            </p>
+            <span class="price">от 5 000 ₽</span>
+          </article>
+          <article class="card">
+            <h3>Антихром масок</h3>
+            <p>
+              Обновляем образ фар, делаем агрессивный стайлинг и защищаем от
+              выгорания.
+            </p>
+            <span class="price">от 7 000 ₽</span>
+          </article>
+        </div>
+      </section>
+
+      <section class="promo">
+        <div class="promo__content">
+          <h2>Бесплатная диагностика света</h2>
+          <p>
+            Запишитесь сегодня и получите полную диагностику головного света в
+            подарок. Подберём оптимальную конфигурацию для любых условий.
+          </p>
+        </div>
+        <a class="btn btn--primary" href="#booking">Записаться</a>
+      </section>
+
+      <section class="cases" id="cases">
+        <div class="section-heading">
+          <p class="eyebrow">Галерея</p>
+          <h2>Наши работы</h2>
+        </div>
+        <div class="cases__grid">
+          <figure>
+            <img src="https://images.unsplash.com/photo-1525609004556-c46c7d6cf023?auto=format&fit=crop&w=900&q=80" alt="Bi LED установка" />
+            <figcaption>Установка Bi LED</figcaption>
+          </figure>
+          <figure>
+            <img src="https://images.unsplash.com/photo-1489515217757-5fd1be406fef?auto=format&fit=crop&w=900&q=80" alt="Mercedes Benz ремонт фар" />
+            <figcaption>Ремонт фар Mercedes-Benz</figcaption>
+          </figure>
+          <figure>
+            <img src="https://images.unsplash.com/photo-1471478331149-c72f17e33c73?auto=format&fit=crop&w=900&q=80" alt="Детейлинг мойка" />
+            <figcaption>Полировка и керамика</figcaption>
+          </figure>
+          <figure>
+            <img src="https://images.unsplash.com/photo-1503736334956-4c8f8e92946d?auto=format&fit=crop&w=900&q=80" alt="Автосвет" />
+            <figcaption>Автосвет</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="detailing" id="detailing">
+        <div class="section-heading">
+          <p class="eyebrow">Детейлинг</p>
+          <h2>Комплексные решения</h2>
+        </div>
+        <div class="detail-grid">
+          <article class="card card--dark">
+            <h3>Детейлинг мойка</h3>
+            <p>
+              Глубокая очистка кузова, стёкол, дисков и интерьера с применением
+              премиум средств на основе SiO₂.
+            </p>
+            <span class="price">от 5 500 ₽</span>
+          </article>
+          <article class="card card--dark">
+            <h3>Химчистка салона</h3>
+            <p>
+              Безопасные европейские составы, кондиционирование кожи и
+              дополнительная чистка багажника.
+            </p>
+            <span class="price">от 15 000 ₽</span>
+          </article>
+          <article class="card card--dark">
+            <h3>Полировка кузова</h3>
+            <p>
+              Абразивная и антиголограмная полировка немецкими пастами, блеск и
+              защита ЛКП.
+            </p>
+            <span class="price">от 12 000 ₽</span>
+          </article>
+          <article class="card card--dark">
+            <h3>Защитные покрытия</h3>
+            <p>
+              Керамика, кварц и пленка премиум-класса. Антидождь в подарок при
+              заказе любого покрытия.
+            </p>
+            <span class="price">от 7 000 ₽</span>
+          </article>
+        </div>
+      </section>
+
+      <section class="booking" id="booking">
+        <div class="booking__text">
+          <p class="eyebrow">Запись</p>
+          <h2>Получите бесплатную консультацию</h2>
+          <p>
+            Расскажем о вариантах ретрофита, подберём оптимальные линзы,
+            расскажем про детейлинг и проведём диагностику света.
+          </p>
+          <ul>
+            <li>Полная диагностика света — бесплатно</li>
+            <li>Озонация салона при комплексном обслуживании — в подарок</li>
+            <li>Кофе по-турецки и клиентская зона</li>
+          </ul>
+        </div>
+        <form class="booking__form">
+          <label>
+            Имя
+            <input type="text" name="name" placeholder="Ваше имя" required />
+          </label>
+          <label>
+            Телефон
+            <input
+              type="tel"
+              name="phone"
+              placeholder="+7 (___) ___-__-__"
+              required
+            />
+          </label>
+          <label>
+            Комментарий
+            <textarea
+              name="message"
+              rows="4"
+              placeholder="Какая услуга интересует?"
+            ></textarea>
+          </label>
+          <button class="btn btn--primary" type="submit">Жду звонка</button>
+          <p class="policy">
+            Отправляя форму, вы соглашаетесь с обработкой персональных данных.
+          </p>
+        </form>
+      </section>
+    </main>
+
+    <footer class="footer" id="contacts">
+      <div>
+        <h3>Optics Auto</h3>
+        <p>Премиальный салон автосвета и детейлинга. ул. Машинистов 7 / BB</p>
+      </div>
+      <div>
+        <p>Телефон: <a href="tel:+79065336699">+7 (906) 5-33-66-99</a></p>
+        <p>
+          Email:
+          <a href="mailto:hello@bonb.pro">hello@bonb.pro</a>
+        </p>
+      </div>
+      <div class="socials">
+        <a href="https://vk.com" target="_blank" rel="noreferrer">VK</a>
+        <a href="https://t.me" target="_blank" rel="noreferrer">Telegram</a>
+        <a href="https://youtube.com" target="_blank" rel="noreferrer">YouTube</a>
+      </div>
+      <a class="to-top" href="#top">Наверх ↑</a>
+    </footer>
+    <script type="module" src="https://unpkg.com/@splinetool/viewer@1.12.4/build/spline-viewer.js"></script>
+    <script src="./scripts/scroll-optimization.js"></script>
+  </body>
+</html>
+
